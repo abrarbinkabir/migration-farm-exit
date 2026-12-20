@@ -1,0 +1,17 @@
+# survey data, not shared
+input/**
+!input/**/
+!input/**/.gitkeep
+
+# rebuilt by the code
+output/data/*
+output/logs/*
+!output/data/.gitkeep
+!output/logs/.gitkeep
+
+# keep output/tables and output/figures
+
+# system and editor files
+.DS_Store
+Thumbs.db
+*.stswp
