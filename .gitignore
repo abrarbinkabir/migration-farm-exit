@@ -11,6 +11,10 @@ output/logs/*
 
 # keep output/tables and output/figures
 
+# R copies of the outputs and R history
+output/**/*_r.*
+code/r/.Rhistory
+
 # system and editor files
 .DS_Store
 Thumbs.db

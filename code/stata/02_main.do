@@ -189,12 +189,12 @@ compress
 save "$data/migration_panel.dta", replace
 
 
-**-------------------- Main estimates --------------------
+**-------------------- Event-study estimates --------------------
 
 ** setting the event-study fixed effects for every specification
 local es_fe absorb(a01 vcode_n#round) vce(cluster vcode_n)
 
-** Tables 2 to 4 and Figures 1 to 4. land, debt, savings, schooling and women's work
+** Tables 3, 4 and 6 and Figures 4 to 6 and 9. land, debt, savings, schooling and women's work
 foreach y in log_land_operated any_rent_in any_rent_out share_rented_out log_land_owned ///
              log_debt any_debt log_savings enrolled enrolled_girl enrolled_boy woman_works {
     reghdfe `y' ib2.event_cat, `es_fe'
@@ -204,9 +204,9 @@ foreach y in log_land_operated any_rent_in any_rent_out share_rented_out log_lan
 }
 
 
-**-------------------- Appendix estimates --------------------
+**-------------------- Robustness and descriptive data --------------------
 
-** Table A2. household and round fixed effects only
+** Table 7. household and round fixed effects only
 foreach y in log_land_operated any_rent_in any_rent_out log_debt enrolled {
     reghdfe `y' ib2.event_cat, absorb(a01 round) vce(cluster vcode_n)
     summarize `y' if e(sample) & round == 1, meanonly
@@ -214,7 +214,7 @@ foreach y in log_land_operated any_rent_in any_rent_out log_debt enrolled {
     estimates save "$data/est_rfe_`y'", replace
 }
 
-** Table A3 data. households by migration group and whether they stay in the panel
+** Table 2 data. households by migration group and whether they stay in the panel
 use a01 using "$data/migration_panel.dta", clear
 duplicates drop
 save "$data/panel_households.dta", replace
@@ -225,7 +225,7 @@ gen byte in_panel = _merge == 3
 drop _merge
 save "$data/groups_attrition.dta", replace
 
-** Table A1 and Figures A3 and A5 data. loans taken in round 3
+** Table 5 and Figures 7 and 8 data. loans taken in round 3
 use a01 f04 f06_a f06_b f06_c f07 f08 using "$loan_r3", clear
 gen byte abroad_loan = inlist(24, f06_a, f06_b, f06_c)
 replace f08 = . if !inrange(f08, 0, 300)
@@ -250,7 +250,7 @@ label variable src_ngo         "From an NGO"
 label variable src_moneylender "From a moneylender"
 save "$data/loans_r3.dta", replace
 
-** Figure A2 data. destinations of new migrants in rounds 2 and 3
+** Figure 2 data. destinations of new migrants in rounds 2 and 3
 use a01 v1_11 using "$mig_r2", clear
 append using "$mig_r3", keep(a01 v1_11)
 keep if v1_11 > 0 & !missing(v1_11)
