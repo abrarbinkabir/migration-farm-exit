@@ -1,6 +1,6 @@
 # Does International Migration Pull Rural Households out of Farming? Land Rental in Bangladesh
 
-This paper examines how the first international migration of a household member changes the land the household farms, its borrowing and its children's schooling. It uses an event-study design on three rounds of the Bangladesh Integrated Household Survey from 2011-12 to 2018-19.
+This paper tests whether a household member's first move abroad leads rural households in Bangladesh to farm less land and rent out the rest. An event-study design follows households across three rounds of the Bangladesh Integrated Household Survey from 2011-12 to 2018-19.
 
 ## Structure
 
